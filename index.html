@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraDiary — Your Personal Glassmorphic Journal</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Capture your thoughts, mood, and memories in a beautiful, secure, and private personal diary.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Layer -->
+  <div class="app-background"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- 1. AUTHENTICATION SECTION -->
+    <section id="auth-section" class="auth-section">
+      <!-- Login Card -->
+      <div id="login-card" class="glass-card auth-card active">
+        <div class="auth-header">
+          <div class="logo-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+          <h1>Welcome back</h1>
+          <p>Sign in to continue your personal journey</p>
+        </div>
+        <form id="login-form" class="auth-form">
+          <div class="input-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="login-email" placeholder="example@domain.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+          </div>
+          <button type="submit" id="btn-login-submit" class="btn btn-primary">
+            <span>Sign In</span>
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          </button>
+        </form>
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="#" id="link-to-register">Register here</a></p>
+        </div>
+      </div>
+
+      <!-- Register Card -->
+      <div id="register-card" class="glass-card auth-card">
+        <div class="auth-header">
+          <div class="logo-icon"><i class="fa-solid fa-user-plus"></i></div>
+          <h1>Create Account</h1>
+          <p>Start keeping track of your beautiful moments</p>
+        </div>
+        <form id="register-form" class="auth-form">
+          <div class="input-group">
+            <label for="register-name">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="register-name" placeholder="John Doe" required autocomplete="name">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="register-email">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="register-email" placeholder="john@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="register-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="register-password" placeholder="Min. 6 characters" required autocomplete="new-password">
+            </div>
+          </div>
+          <button type="submit" id="btn-register-submit" class="btn btn-primary">
+            <span>Create Account</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+        <div class="auth-footer">
+          <p>Already have an account? <a href="#" id="link-to-login">Sign in here</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MAIN DIARY DASHBOARD (HIDDEN BY DEFAULT) -->
+    <section id="dashboard-section" class="dashboard-section hidden">
+      <!-- App Header -->
+      <header class="dashboard-header glass-card">
+        <div class="brand">
+          <i class="fa-solid fa-feather-pointed"></i>
+          <span>AuraDiary</span>
+        </div>
+        
+        <div class="user-profile">
+          <span class="user-greeting">Hello, <strong id="username-display">User</strong></span>
+          <button id="btn-logout" class="btn btn-icon-only" title="Sign Out">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Layout Grid -->
+      <div class="dashboard-grid">
+        
+        <!-- Controls & Navigation Column (Left/Top) -->
+        <aside class="dashboard-controls glass-card">
+          <button id="btn-new-entry" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>Write New Entry</span>
+          </button>
+          
+          <div class="divider"></div>
+
+          <!-- Dynamic Statistics / Mood Summary -->
+          <div class="stats-panel">
+            <h3>Your Aura Stats</h3>
+            <div class="stat-item">
+              <span class="stat-label">Total Entries</span>
+              <span id="stat-total-count" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Dominant Mood</span>
+              <span id="stat-dominant-mood" class="stat-value">—</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Diary Entries Feed (Right/Main) -->
+        <main class="feed-container">
+          <!-- Search & Filter Controls -->
+          <div class="feed-header glass-card">
+            <div class="search-bar">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="search-input" placeholder="Search entries by title, content, or tag...">
+              <button id="btn-clear-search" class="clear-icon-btn hidden" title="Clear search">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Entries List -->
+          <div id="entries-feed" class="entries-feed">
+            <!-- Dynamic items loaded here -->
+            <div class="no-entries-card glass-card">
+              <i class="fa-regular fa-folder-open"></i>
+              <h3>No journal entries yet</h3>
+              <p>Click "Write New Entry" to capture your first thought.</p>
+            </div>
+          </div>
+        </main>
+
+      </div>
+    </section>
+
+    <!-- 3. WRITE DIARY WORKSPACE (HIDDEN BY DEFAULT) -->
+    <section id="write-section" class="write-section hidden">
+      <div class="glass-card write-card">
+        
+        <!-- Form Header -->
+        <div class="write-header">
+          <button id="btn-write-back" class="btn btn-secondary btn-icon-text">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Dashboard</span>
+          </button>
+          <h2 id="write-title-action">Write New Journal</h2>
+        </div>
+
+        <form id="diary-form" class="diary-form">
+          <!-- Hidden Entry ID for editing -->
+          <input type="hidden" id="entry-id-field">
+
+          <!-- Title Input -->
+          <div class="form-group">
+            <label for="entry-title">Title</label>
+            <input type="text" id="entry-title" placeholder="How was your day?" required>
+          </div>
+
+          <!-- Mood Selector -->
+          <div class="form-group">
+            <label>How are you feeling?</label>
+            <div class="mood-selector" id="mood-selector-container">
+              <button type="button" class="mood-btn" data-mood="Happy" data-emoji="😊">
+                <span class="emoji">😊</span>
+                <span class="mood-name">Happy</span>
+              </button>
+              <button type="button" class="mood-btn" data-mood="Peaceful" data-emoji="🍃">
+                <span class="emoji">🍃</span>
+                <span class="mood-name">Peaceful</span>
+              </button>
+              <button type="button" class="mood-btn" data-mood="Excited" data-emoji="✨">
+                <span class="emoji">✨</span>
+                <span class="mood-name">Excited</span>
+              </button>
+              <button type="button" class="mood-btn" data-mood="Melancholy" data-emoji="🌧️">
+                <span class="emoji">🌧️</span>
+                <span class="mood-name">Melancholy</span>
+              </button>
+              <button type="button" class="mood-btn" data-mood="Anxious" data-emoji="💭">
+                <span class="emoji">💭</span>
+                <span class="mood-name">Anxious</span>
+              </button>
+              <button type="button" class="mood-btn" data-mood="Productive" data-emoji="🔥">
+                <span class="emoji">🔥</span>
+                <span class="mood-name">Productive</span>
+              </button>
+            </div>
+            <!-- Hidden input to store chosen mood -->
+            <input type="hidden" id="entry-mood" value="Happy">
+          </div>
+
+          <!-- Content Text Area -->
+          <div class="form-group">
+            <label for="entry-content">Journal Entry</label>
+            <textarea id="entry-content" rows="12" placeholder="Pour your heart out here..." required></textarea>
+          </div>
+
+          <!-- Tags Input -->
+          <div class="form-group">
+            <label for="entry-tags">Tags <span class="tag-note">(comma separated)</span></label>
+            <div class="tags-input-wrapper">
+              <i class="fa-solid fa-tags"></i>
+              <input type="text" id="entry-tags" placeholder="memories, travel, self-care">
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="form-actions">
+            <button type="button" id="btn-discard" class="btn btn-secondary">Discard</button>
+            <button type="submit" id="btn-save-entry" class="btn btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Save Journal Entry</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 4. DELETE CONFIRMATION MODAL -->
+  <div id="delete-modal" class="modal-overlay hidden">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <i class="fa-solid fa-triangle-exclamation modal-alert-icon"></i>
+        <h2>Delete Journal Entry?</h2>
+      </div>
+      <p class="modal-message">Are you sure you want to delete this memory? This action is permanent and cannot be undone.</p>
+      <input type="hidden" id="delete-entry-id">
+      <div class="modal-actions">
+        <button id="btn-delete-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="btn-delete-confirm" class="btn btn-danger">Delete Memory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
